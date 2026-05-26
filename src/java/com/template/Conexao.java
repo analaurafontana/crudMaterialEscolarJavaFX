@@ -1,0 +1,19 @@
+package com.template;
+
+import java.sql.Connection;
+import java.sql.DriverManager; // Gerencia conexões JDBC
+import java.sql.SQLException;
+
+public class Conexao {
+    private static final String URL = "jdbc:postgresql://localhost:5432/postgres";
+    private static final String USUARIO = "postgres";
+    private static final String SENHA = "postgres";
+
+    public static Connection conectar() {
+        try {
+            return DriverManager.getConnection(URL, USUARIO, SENHA);
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao conectar com o banco: " + e.getMessage(), e);
+        }
+    }
+}
