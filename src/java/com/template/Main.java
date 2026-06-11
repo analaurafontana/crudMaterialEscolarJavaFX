@@ -13,7 +13,7 @@ public class Main extends Application
         FXMLLoader loader = new FXMLLoader(Main.class.getResource("main.fxml"));
         Scene scene = new Scene(loader.load(), 730, 370);
 
-        stage.setTitle("Hello");
+        stage.setTitle("CRUD Material Escolar");
         stage.setScene(scene);
         stage.show();
     }

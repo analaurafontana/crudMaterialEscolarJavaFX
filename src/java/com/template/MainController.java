@@ -7,8 +7,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-import java.util.Comparator; // Importado para fazer a ordenação
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -36,48 +37,102 @@ public class MainController {
     @FXML private TableColumn<MaterialEscolarDTO, Double> colPreco;
     @FXML private TableColumn<MaterialEscolarDTO, String> colFornecedor;
 
-    // ================= LISTAR E ORDENAR =================
     @FXML
     private void carregarMaterialEscolar() {
+
         MaterialEscolarDAO dao = new MaterialEscolarDAO();
+
         List<MaterialEscolarDTO> lista = dao.listar();
 
-        // Cria a lista observável com os dados do banco
-        ObservableList<MaterialEscolarDTO> listaOrdenada = FXCollections.observableArrayList(lista);
+        ObservableList<MaterialEscolarDTO> listaOrdenada =
+                FXCollections.observableArrayList(lista);
 
-        // Ordena a lista pelo ID de forma crescente antes de exibir
-        listaOrdenada.sort(Comparator.comparingInt(MaterialEscolarDTO::getId));
+        listaOrdenada.sort(
+                Comparator.comparingInt(MaterialEscolarDTO::getId));
 
-        // Define os itens ordenados na tabela
         tblMaterialEscolar.setItems(listaOrdenada);
     }
 
-    // ================= PREENCHER CAMPOS =================
     @FXML
     private void carregarCampos() {
-        MaterialEscolarDTO m = tblMaterialEscolar.getSelectionModel().getSelectedItem();
 
-        if (m != null) {
-            txtID.setText(String.valueOf(m.getId()));
-            txtNome.setText(m.getNome());
-            txtQuantidade.setText(String.valueOf(m.getQuantidade()));
-            txtPreco.setText(String.valueOf(m.getPreco()));
-            txtFornecedor.setText(m.getFornecedor());
+        MaterialEscolarDTO material =
+                tblMaterialEscolar.getSelectionModel().getSelectedItem();
+
+        if (material != null) {
+
+            txtID.setText(String.valueOf(material.getId()));
+            txtNome.setText(material.getNome());
+            txtQuantidade.setText(String.valueOf(material.getQuantidade()));
+            txtPreco.setText(String.valueOf(material.getPreco()));
+            txtFornecedor.setText(material.getFornecedor());
         }
     }
 
-    // ================= SALVAR =================
+    // =====================================================
+    // NOVO MÉTODO - VALIDAÇÃO DOS CAMPOS OBRIGATÓRIOS
+    // =====================================================
+    private boolean validarCampos() {
+
+        if (txtNome.getText().trim().isEmpty()) {
+            mostrarMensagem("O campo Nome é obrigatório.");
+            txtNome.requestFocus();
+            return false;
+        }
+
+        if (txtQuantidade.getText().trim().isEmpty()) {
+            mostrarMensagem("O campo Quantidade é obrigatório.");
+            txtQuantidade.requestFocus();
+            return false;
+        }
+
+        if (txtPreco.getText().trim().isEmpty()) {
+            mostrarMensagem("O campo Preço é obrigatório.");
+            txtPreco.requestFocus();
+            return false;
+        }
+
+        if (txtFornecedor.getText().trim().isEmpty()) {
+            mostrarMensagem("O campo Fornecedor é obrigatório.");
+            txtFornecedor.requestFocus();
+            return false;
+        }
+
+        return true;
+    }
+
+    // =====================================================
+    // NOVO MÉTODO - ALERTA
+    // =====================================================
+    private void mostrarMensagem(String mensagem) {
+
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Atenção");
+        alert.setHeaderText(null);
+        alert.setContentText(mensagem);
+        alert.showAndWait();
+    }
+
     @FXML
     private void btnSalvarAction(ActionEvent event) {
+
         try {
-            MaterialEscolarDTO m = new MaterialEscolarDTO();
 
-            m.setNome(txtNome.getText());
-            m.setQuantidade(Integer.parseInt(txtQuantidade.getText()));
-            m.setPreco(Double.parseDouble(txtPreco.getText()));
-            m.setFornecedor(txtFornecedor.getText());
+            if (!validarCampos()) {
+                return;
+            }
 
-            new MaterialEscolarDAO().cadastrar(m);
+            MaterialEscolarDTO material = new MaterialEscolarDTO();
+
+            material.setNome(txtNome.getText());
+            material.setQuantidade(
+                    Integer.parseInt(txtQuantidade.getText()));
+            material.setPreco(
+                    Double.parseDouble(txtPreco.getText()));
+            material.setFornecedor(
+                    txtFornecedor.getText());
+
+            new MaterialEscolarDAO().cadastrar(material);
 
             carregarMaterialEscolar();
             btnLimparAction(null);
@@ -85,11 +140,12 @@ public class MainController {
             logger.log(Level.INFO, "Salvo com sucesso!");
 
         } catch (Exception e) {
-            logger.log(Level.SEVERE, "Erro ao salvar", e);
+
+            logger.log(Level.SEVERE,
+                    "Erro ao salvar", e);
         }
     }
 
-    // ================= EDITAR =================
     @FXML
     private void btnEditarAction(ActionEvent event) {
 
@@ -97,29 +153,41 @@ public class MainController {
                 tblMaterialEscolar.getSelectionModel().getSelectedItem();
 
         if (selecionado != null) {
+
             try {
-                MaterialEscolarDTO m = new MaterialEscolarDTO();
 
-                m.setId(selecionado.getId());
-                m.setNome(txtNome.getText());
-                m.setQuantidade(Integer.parseInt(txtQuantidade.getText()));
-                m.setPreco(Double.parseDouble(txtPreco.getText()));
-                m.setFornecedor(txtFornecedor.getText());
+                if (!validarCampos()) {
+                    return;
+                }
 
-                new MaterialEscolarDAO().atualizar(m);
+                MaterialEscolarDTO material =
+                        new MaterialEscolarDTO();
+
+                material.setId(selecionado.getId());
+                material.setNome(txtNome.getText());
+                material.setQuantidade(
+                        Integer.parseInt(txtQuantidade.getText()));
+                material.setPreco(
+                        Double.parseDouble(txtPreco.getText()));
+                material.setFornecedor(
+                        txtFornecedor.getText());
+
+                new MaterialEscolarDAO().atualizar(material);
 
                 carregarMaterialEscolar();
                 btnLimparAction(null);
 
-                logger.log(Level.INFO, "Atualizado com sucesso!");
+                logger.log(Level.INFO,
+                        "Atualizado com sucesso!");
 
             } catch (Exception e) {
-                logger.log(Level.SEVERE, "Erro ao editar", e);
+
+                logger.log(Level.SEVERE,
+                        "Erro ao editar", e);
             }
         }
     }
 
-    // ================= DELETAR =================
     @FXML
     private void btnDeletarAction(ActionEvent event) {
 
@@ -128,16 +196,35 @@ public class MainController {
 
         if (selecionado != null) {
 
-            new MaterialEscolarDAO().excluir(selecionado.getId());
+            // =====================================================
+            // NOVA CONFIRMAÇÃO DE EXCLUSÃO
+            // =====================================================
 
-            carregarMaterialEscolar();
-            btnLimparAction(null);
+            Alert confirmacao = new Alert(Alert.AlertType.CONFIRMATION);
 
-            logger.log(Level.INFO, "Excluído com sucesso!");
+            confirmacao.setTitle("Confirmação");
+            confirmacao.setHeaderText(null);
+            confirmacao.setContentText(
+                    "Deseja realmente excluir este material?");
+
+            Optional<ButtonType> resultado =
+                    confirmacao.showAndWait();
+
+            if (resultado.isPresent()
+                    && resultado.get() == ButtonType.OK) {
+
+                new MaterialEscolarDAO()
+                        .excluir(selecionado.getId());
+
+                carregarMaterialEscolar();
+                btnLimparAction(null);
+
+                logger.log(Level.INFO,
+                        "Excluído com sucesso!");
+            }
         }
     }
 
-    // ================= LIMPAR =================
     @FXML
     private void btnLimparAction(ActionEvent event) {
 
@@ -147,23 +234,46 @@ public class MainController {
         txtPreco.clear();
         txtFornecedor.clear();
 
-        tblMaterialEscolar.getSelectionModel().clearSelection();
+        tblMaterialEscolar.getSelectionModel()
+                .clearSelection();
+
+        // =====================================================
+        // NOVO - CURSOR VOLTA PARA O PRIMEIRO CAMPO
+        // =====================================================
+        txtNome.requestFocus();
     }
 
-    // ================= INIT =================
     @FXML
     private void initialize() {
 
-        colID.setCellValueFactory(new PropertyValueFactory<>("id"));
-        colNome.setCellValueFactory(new PropertyValueFactory<>("nome"));
-        colQuantidade.setCellValueFactory(new PropertyValueFactory<>("quantidade"));
-        colPreco.setCellValueFactory(new PropertyValueFactory<>("preco"));
-        colFornecedor.setCellValueFactory(new PropertyValueFactory<>("fornecedor"));
+        colID.setCellValueFactory(
+                new PropertyValueFactory<>("id"));
+
+        colNome.setCellValueFactory(
+                new PropertyValueFactory<>("nome"));
+
+        colQuantidade.setCellValueFactory(
+                new PropertyValueFactory<>("quantidade"));
+
+        colPreco.setCellValueFactory(
+                new PropertyValueFactory<>("preco"));
+
+        colFornecedor.setCellValueFactory(
+                new PropertyValueFactory<>("fornecedor"));
+
+        txtID.setEditable(false);       // impede digitação
+        txtID.setFocusTraversable(false); // remove do TAB
 
         carregarMaterialEscolar();
 
         tblMaterialEscolar.getSelectionModel()
                 .selectedItemProperty()
-                .addListener((obs, oldSel, newSel) -> carregarCampos());
+                .addListener(
+                        (obs, oldSel, newSel) -> carregarCampos());
+
+        // =====================================================
+        // NOVO - CURSOR INICIAL
+        // =====================================================
+        txtNome.requestFocus();
     }
 }
