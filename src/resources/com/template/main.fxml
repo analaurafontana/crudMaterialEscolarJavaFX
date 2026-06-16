@@ -49,25 +49,25 @@
                            layoutY="135.0"
                            prefWidth="120.0" />
 
-                <Label layoutX="50.0" layoutY="180.0" text="Nome" />
+                <Label layoutX="50.0" layoutY="180.0" text="Nome *" />
                 <TextField fx:id="txtNome"
                            layoutX="140.0"
                            layoutY="175.0"
                            prefWidth="120.0" />
 
-                <Label layoutX="50.0" layoutY="220.0" text="Quantidade" />
+                <Label layoutX="50.0" layoutY="220.0" text="Quantidade *" />
                 <TextField fx:id="txtQuantidade"
                            layoutX="140.0"
                            layoutY="215.0"
                            prefWidth="120.0" />
 
-                <Label layoutX="50.0" layoutY="260.0" text="Preço" />
+                <Label layoutX="50.0" layoutY="260.0" text="Preço *" />
                 <TextField fx:id="txtPreco"
                            layoutX="140.0"
                            layoutY="255.0"
                            prefWidth="120.0" />
 
-                <Label layoutX="50.0" layoutY="300.0" text="Fornecedor" />
+                <Label layoutX="50.0" layoutY="300.0" text="Fornecedor *" />
                 <TextField fx:id="txtFornecedor"
                            layoutX="140.0"
                            layoutY="295.0"
