@@ -1,4 +1,7 @@
-package com.template;
+package com.template.model.dao;
+
+import com.template.model.Conexao;
+import com.template.model.dto.MaterialEscolarDTO;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -14,10 +17,9 @@ public class MaterialEscolarDAO {
         try (Connection conexao = Conexao.conectar();
              PreparedStatement preparedStatement = conexao.prepareStatement(sqlInserirMaterial)) {
 
-            // Corrigido: adicionado os parênteses () no getNome e alterado para setDouble no preço
             preparedStatement.setString(1, materialCadastrar.getNome());
             preparedStatement.setInt(2, materialCadastrar.getQuantidade());
-            preparedStatement.setDouble(3, materialCadastrar.getPreco()); // PADRONIZADO PARA DOUBLE
+            preparedStatement.setDouble(3, materialCadastrar.getPreco());
             preparedStatement.setString(4, materialCadastrar.getFornecedor());
 
             preparedStatement.executeUpdate();

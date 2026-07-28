@@ -1,7 +1,7 @@
-package com.template;
+package com.template.model;
 
 import java.sql.Connection;
-import java.sql.DriverManager; // Gerencia conexões JDBC
+import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class Conexao {
