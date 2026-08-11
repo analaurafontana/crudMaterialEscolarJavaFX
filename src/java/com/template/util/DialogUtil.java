@@ -2,9 +2,11 @@ package com.template.util;
 
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+
 import java.util.Optional;
 
 public class DialogUtil {
+
     public static void mostrarAviso(String mensagem) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle("Atenção");
@@ -36,6 +38,8 @@ public class DialogUtil {
         alert.setContentText(mensagem);
 
         Optional<ButtonType> resultado = alert.showAndWait();
-        return resultado.isPresent() && resultado.get() == ButtonType.OK;
+
+        return resultado.isPresent()
+                && resultado.get() == ButtonType.OK;
     }
 }
