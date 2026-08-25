@@ -1,6 +1,7 @@
 package com.template.validator;
 
 public class CampoObrigatorioValidator implements Validador<String> {
+
     private final String nomeCampo;
     private final String valor;
 
@@ -11,16 +12,16 @@ public class CampoObrigatorioValidator implements Validador<String> {
 
     @Override
     public boolean validar(String valor) {
-        return this.valor != null && !this.valor.trim().isEmpty();
-    }
-
-    @Override
-    public String getMensagemErro() {
-        return "O campo " + nomeCampo + " deve ser preenchido.";
+        return valor != null && !valor.trim().isEmpty();
     }
 
     @Override
     public String getValor() {
-        return valor;
+        return this.valor;
+    }
+
+    @Override
+    public String getMensagemErro() {
+        return "O campo '" + nomeCampo + "' é obrigatório.";
     }
 }

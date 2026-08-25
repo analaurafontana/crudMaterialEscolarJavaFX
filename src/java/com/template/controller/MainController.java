@@ -21,7 +21,9 @@ import java.util.logging.Logger;
 public class MainController {
     private static final Logger logger = Logger.getLogger(MainController.class.getName());
 
+    // Instância do serviço e do validador do controller
     private final MaterialEscolarServices service = new MaterialEscolarServices();
+    private final MaterialEscolarValidator validator = new MaterialEscolarValidator();
 
     @FXML private Button btnSalvar;
     @FXML private Button btnEditar;
@@ -133,7 +135,7 @@ public class MainController {
     }
 
     private boolean validarEntrada() {
-        return MaterialEscolarValidator.validarCampos(
+        return validator.validarCampos(
                 txtNome.getText(),
                 txtQuantidade.getText(),
                 txtPreco.getText(),
