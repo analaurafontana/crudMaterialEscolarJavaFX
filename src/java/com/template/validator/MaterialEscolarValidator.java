@@ -4,8 +4,9 @@ import com.template.util.DialogUtil;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MaterialEscolarValidator {
+public class MaterialEscolarValidator implements IMaterialEscolarValidator {
 
+    @Override
     public boolean validarCampos(String nome, String quantidade, String preco, String fornecedor) {
         List<Validador> validadores = new ArrayList<>();
 
@@ -14,6 +15,7 @@ public class MaterialEscolarValidator {
         validadores.add(new CampoObrigatorioValidator("Preço", preco));
         validadores.add(new CampoObrigatorioValidator("Fornecedor", fornecedor));
 
+        validadores.add(new PrecoValidator(preco));
         validadores.add(new QuantidadeValidator(quantidade));
 
         for (Validador validador : validadores) {

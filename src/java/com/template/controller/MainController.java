@@ -4,26 +4,29 @@ import com.template.model.dto.MaterialEscolarDTO;
 import com.template.services.MaterialEscolarServices;
 import com.template.util.DialogUtil;
 import com.template.util.FormUtil;
-import com.template.validator.MaterialEscolarValidator;
+import com.template.validator.IMaterialEscolarValidator;
 
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.net.URL;
+import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-public class MainController {
+public class MainController implements Initializable {
+
     private static final Logger logger = Logger.getLogger(MainController.class.getName());
 
-    // Instância do serviço e do validador do controller
     private final MaterialEscolarServices service = new MaterialEscolarServices();
-    private final MaterialEscolarValidator validator = new MaterialEscolarValidator();
+    private final IMaterialEscolarValidator validator;
 
     @FXML private Button btnSalvar;
     @FXML private Button btnEditar;
@@ -44,8 +47,13 @@ public class MainController {
     @FXML private TableColumn<MaterialEscolarDTO, Double> colPreco;
     @FXML private TableColumn<MaterialEscolarDTO, String> colFornecedor;
 
-    @FXML
-    private void initialize() {
+    // Construtor utilizado pela fábrica de controladores para injeção de dependência
+    public MainController(IMaterialEscolarValidator validator) {
+        this.validator = validator;
+    }
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
         configurarTabela();
         carregarMaterialEscolar();
 
